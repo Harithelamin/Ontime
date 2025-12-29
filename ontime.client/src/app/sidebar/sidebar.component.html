@@ -1,0 +1,37 @@
+<mat-sidenav-container>
+
+     <!--Sidebar-->
+	<mat-sidenav #sidenav mode="over">
+		<label>On Time</label> 
+		<label   style = "color: rgb(0, 255, 217)" *ngIf="userData.isLoggedIn" >Welcome {{ userData.fullName }}</label>     
+    <hr/>          
+		<nav>
+			<a routerLink="home" routerLinkActive="active">Home</a>
+			<a routerLink="users" routerLinkActive="active">Users</a>
+			<a routerLink="transaction" routerLinkActive="active">Transactions</a>
+			<a routerLink="logout"(click)="logout()" routerLinkActive="active">Logout</a>
+		</nav>
+	</mat-sidenav>
+
+     <!--Navbar-->
+	<mat-sidenav-content>
+		<mat-toolbar color="primary">
+			<header>
+				<mat-icon (click)="sidenav.toggle()">menu</mat-icon>
+				<label>On Time</label>   
+				<label   style = "color: rgb(0, 255, 217)" *ngIf="userData.isLoggedIn" >Welcome {{ userData.fullName }}</label>     
+				<nav>
+					<a routerLink="home"    routerLinkActive="active">Home</a>
+					<a routerLink="users"   routerLinkActive="active">Users</a>
+					<a routerLink="transaction" routerLinkActive="active">Transaction</a>
+					<a routerLink="logout"(click)="logout()" routerLinkActive="active">Logout</a>
+				</nav>        
+            </header>
+		</mat-toolbar>
+		<section>
+			<router-outlet></router-outlet>
+		</section>
+  	</mat-sidenav-content>  
+</mat-sidenav-container>
+	
+

@@ -1,0 +1,96 @@
+<div class="container bootdey flex-grow-1 container-p-y">
+<div class="card mb-4" style="margin-top: 4%;">
+<div class="card-body">
+<table class="table user-view-table m-0" id="pdfTable" #pdfTable>
+    <h1>Nile Express</h1>   
+    <button (click)="print()" class="btn btn-primary btn-lg btn-block" style="width: 190%; ;">Print</button> <br/> <br/>
+    <tbody>       
+        <tr>
+            <td>Transaction Number:</td>
+            <td>{{result.id}}</td>
+        </tr>
+        <tr>
+            <td>Transaction Date & Time</td>
+            <td>{{result.transactionDate| date: "MM-dd-yyyy"}}  ----   {{result.transactionDate| date: "hh-mm-ss"}}</td>
+        </tr>
+        <tr>
+            <td>Status:</td>
+            <td>{{result.status}}</td>
+        </tr>
+
+    </tbody>
+    <tbody>
+    <th>Beneficiary Details</th>    
+    <tr>
+        <td>Agent: {{result.creditDetails.agentCode}}--- Account:{{result.creditDetails.accountCode}}</td>        
+    </tr>
+    <tr>
+        <td>Beneficiary Number:</td>
+        <td>{{result.beneficiary.id}}</td>
+    </tr>
+    <tr>
+        <td>beneficiary Name:</td>
+        <td>{{result.beneficiary.fullName}}</td>
+    </tr>
+    <tr>
+        <td>beneficiary Mobile Number:</td>
+        <td>{{result.beneficiary.mobileNo}}</td>
+    </tr>
+    <tr>
+        <td>beneficiary Whats Number:</td>
+        <td>{{result.beneficiary.whatsNo}}</td>
+    </tr>   
+    </tbody>
+    <tbody>
+        <th>Sender Details</th>    
+        <tr>
+            <td>Agent: {{result.debitDetails.agentCode}}--- Account:{{result.debitDetails.accountCode}}</td>
+        </tr>
+        <tr>
+            <td>Sender Number:</td>
+            <td>{{result.sender.id}}</td>
+        </tr>
+        <tr>
+            <td>Sender Name:</td>
+            <td>{{result.sender.fullName}}</td>
+        </tr>
+        <tr>
+            <td>Sender Mobile Number:</td>
+            <td>{{result.sender.mobileNo}}</td>
+        </tr>
+        <tr>
+            <td>Sender Whats Number:</td>
+            <td>{{result.sender.whatsNo}}</td>
+        </tr>
+        </tbody>
+        <tbody>
+            <th>Payment Details</th>    
+            <th>Source Details</th>   
+            <tr>
+                <td>Amount Commition:</td>
+                <td>{{result.debitDetails.debitAndCredits.amount}} + {{result.debitDetails.debitAndCredits.commision}} = {{result.debitDetails.debitAndCredits.total}} {{result.debitDetails.currenceyCode}}</td>
+            </tr>
+            <th>Net Details</th>   
+            <tr>
+                <td>Amount Commition:</td>
+                <td>{{result.creditDetails.debitAndCredits.amount}} + {{result.creditDetails.debitAndCredits.commision}} = {{result.creditDetails.debitAndCredits.total}} {{result.creditDetails.currenceyCode}}</td>
+            </tr>
+        </tbody>    
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

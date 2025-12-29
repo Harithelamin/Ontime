@@ -1,0 +1,4 @@
+﻿
+<app-sidebar *ngIf="userData.isLoggedIn"></app-sidebar>
+<app-welcomepage *ngIf="!userData.isLoggedIn"></app-welcomepage>
+<router-outlet></router-outlet>

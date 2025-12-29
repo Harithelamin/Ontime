@@ -1,0 +1,105 @@
+<!-- main app container -->
+<div class="card m-3">
+    <h5 class="card-header">User Registeration Form</h5>
+    <div class="card-body">
+        <form [formGroup]="registerForm"  (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group col-4">
+                    <label>UserName</label>
+                    <input type="text" formControlName="userName" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.userName.errors }"  />
+                    <div *ngIf="submitted && f.userName.errors" class="invalid-feedback">
+                        <div *ngIf="f.userName.errors.required">user Name is required</div>
+                    </div>
+                </div>
+                <div class="form-group col-8">
+                    <label>FullName</label>
+                    <input type="text" formControlName="fullName" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.fullName.errors }" />
+                    <div *ngIf="submitted && f.fullName.errors" class="invalid-feedback">
+                        <div *ngIf="f.fullName.errors.required">Full Name is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-4">
+                    <label>Phone Number</label>
+                    <input type="text" formControlName="phoneNumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.phoneNumber.errors }" />
+                    <div *ngIf="submitted && f.phoneNumber.errors" class="invalid-feedback">
+                        <div *ngIf="f.phoneNumber.errors.required">phone Number is required</div>
+                    </div>
+                </div>
+                <div class="form-group col-8">
+                    <label>Email</label>
+                    <input type="text" formControlName="email" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.email.errors }" />
+                    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                        <div *ngIf="f.email.errors.required">Email is required</div>
+                        <div *ngIf="f.email.errors.email">Email must be a valid email address</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-4">
+                    <label>Date Of Birth</label>
+                    <input type="text" formControlName="dateOfBirth"  class="form-control"  bsDatepicker  [bsConfig]="{ isAnimated: true, dateInputFormat: 'DD-MM-YYYY' }"  [ngClass]="{ 'is-invalid': submitted && f.dateOfBirth.errors }" />
+                    <div *ngIf="submitted && f.dateOfBirth.errors" class="invalid-feedback">
+                        <div *ngIf="f.dateOfBirth.errors.required">Date of Birth is required</div>
+                    </div>
+                </div>
+                <div class="form-group col-8">
+                    <label>Role</label>
+                    <select formControlName="role" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.role.errors }">
+                        <option value=""></option>
+                        <option value="Admin">Admin</option>
+                        <option value="Manager">Manager</option>
+                        <option value="User">User</option>
+                        <option value="Customer">Customer</option>
+                    </select>
+                    <div *ngIf="submitted && f.role.errors" class="invalid-feedback">
+                        <div *ngIf="f.role.errors.required">Role is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col">
+                    <label>Password</label>
+                    <input type="password" formControlName="password" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.password.errors }" />
+                    <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+                        <div *ngIf="f.password.errors.required">Password is required</div>
+                        <div *ngIf="f.password.errors.minlength">Password must be at least 6 characters</div>
+                    </div>
+                </div>
+                <div class="form-group col">
+                    <label>Confirm Password</label>
+                    <input type="password" formControlName="confirmPassword" class="form-control" [ngClass]="{ 'is-invalid': submitted && f.confirmPassword.errors }" />
+                    <div *ngIf="submitted && f.confirmPassword.errors" class="invalid-feedback">
+                        <div *ngIf="f.confirmPassword.errors.required">Confirm Password is required</div>
+                        <div *ngIf="f.confirmPassword.errors.mustMatch">Passwords must match</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="image-container">
+                    <label class="hoverable" for="fileInput">
+                      <img [src]="url ? url : 'https://www.w3schools.com/howto/img_avatar.png'" />
+                      <div class="hover-text">Choose file</div>
+                      <div class="background"></div>
+                    </label>
+                    <br />
+                    <input
+                      id="fileInput"
+                      type="file"
+                      [(ngModel)]="url"
+                      class="select-profile-picture"
+                      (change)="onSelectFile($event)"
+                    />
+                    <span class="message">Tap here to select your picture</span>
+                  </div>
+                  <br /><button *ngIf="url" (click)="delete()">delete</button>        
+            </div>
+            <div class="text-center">
+                <button class="btn btn-primary mr-1">Register</button>
+                <button class="btn btn-secondary" type="reset" (click)="onReset()">Reset</button>
+                <button class="btn btn-secondary" class="btn btn-link" (click)="close()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>

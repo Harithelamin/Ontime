@@ -1,0 +1,14 @@
+<div class="row">
+  <div class="col-md-3">
+    <input type="file" #file placeholder="Choose file"  accept=".png, .jpg, .jpeg" (change)="uploadFile(file.files)" style="display:none;" multiple>
+    <button type="button" class="button" (click)="file.click()">Upload Image File (.png, .jpg, .jpeg accepted)</button>
+  </div>
+  <div class="col-md-4">
+    <span class="upload" *ngIf="progress > 0">
+      {{progress}}%
+    </span>
+    <span class="upload" *ngIf="message">
+      {{message}}
+    </span>
+  </div>
+</div>

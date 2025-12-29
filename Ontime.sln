@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34723.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ontime.Server", "Ontime.Server\Ontime.Server.csproj", "{E030F315-05ED-4758-92D5-EE03B5DE54F3}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "ontime.client", "ontime.client\ontime.client.esproj", "{CF24BD4F-17A9-4F65-9897-23E14916B684}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E030F315-05ED-4758-92D5-EE03B5DE54F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E030F315-05ED-4758-92D5-EE03B5DE54F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E030F315-05ED-4758-92D5-EE03B5DE54F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E030F315-05ED-4758-92D5-EE03B5DE54F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF24BD4F-17A9-4F65-9897-23E14916B684}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3FC02C41-E114-4AC2-8D3C-1F9FD61951AB}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,203 @@
+<!--Spinner-->
+<ngx-spinner
+  bdColor="rgba(0, 0, 0, 1)"
+  template="<img src='https://media.giphy.com/media/o8igknyuKs6aY/giphy.gif' />">
+</ngx-spinner>
+
+<form [formGroup]="transactionsForm" (ngSubmit)="onSubmit()" style="border: 1cqmin; color: blue; border-style: inherit;">
+    <h2>  Sender Details</h2>
+    <div class="form-row">
+        <div class="form-group col-3">
+            <label>MobileNo</label>
+            <input type="number" formControlName="SenderMobileNo" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SenderMobileNo.errors }" (change)="onChangeSenderMobileNo($any ($event.target).value)">
+            <div *ngIf="submitted && p.SenderMobileNo.errors" class="invalid-feedback">
+                <div *ngIf="p.SenderMobileNo.errors.required">
+                    MobileNo is required</div>
+                <div *ngIf="p.SenderMobileNo.errors?.['pattern']">
+                    Mobile Number must be 10 numbers long.
+                  </div>
+            </div>
+        </div>
+        <div class="form-group col-8">
+            <label>FullName</label>
+            <input type="text" formControlName="SenderFullName" required minlength="10" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SenderFullName.errors }" />
+            <div *ngIf="submitted && p.SenderFullName.errors" class="invalid-feedback">
+                <div *ngIf="p.SenderFullName.errors.required">Full Name is required</div>
+                <div *ngIf="p.SenderFullName.errors.minlength"> Full Name should must be a minimum of 10 characters long</div>
+            </div>
+        </div>
+        <div class="form-group col-3">
+            <label>WhatsNo</label>
+            <input type="number" formControlName="SenderWhatsNo" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SenderWhatsNo.errors }" />
+            <div *ngIf="submitted && p.SenderWhatsNo.errors" class="invalid-feedback">
+                <div *ngIf="p.SenderWhatsNo.errors.required">WhatsNo is required</div>
+                <div *ngIf="p.SenderWhatsNo.errors?.['pattern']">
+                    WhatsNo must be 10 numbers long.
+                </div>
+            </div>
+        </div>
+        <div class="form-group col-2">
+            <label>Method</label>
+            <select formControlName="SenderMethod" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SenderMethod.errors }" (change)="onChangeSenderMethod($any ($event.target).value)">
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+            </select>
+        </div>
+
+        <div class="form-group col-3">
+            <label>AccountName</label>
+            <input type="text" formControlName="SnderAccountName" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SnderAccountName.errors }" />
+            <div *ngIf="submitted && p.SnderAccountName.errors" class="invalid-feedback">
+                <div *ngIf="p.SnderAccountName.errors.required">Account Name is required</div>
+            </div>
+        </div>
+        <div class="form-group col-3">
+            <label>AccountNumber</label>
+            <input type="text" formControlName="SnderAccountNumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.SnderAccountNumber.errors }" />
+            <div *ngIf="submitted && p.SnderAccountNumber.errors" class="invalid-feedback">
+                <div *ngIf="p.SnderAccountNumber.errors.required">Account Number is required</div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-4">            
+            <label>Agent</label>
+            <select formControlName="DebitAgent" class="form-control" (change)="onChangeFromAgent($any ($event.target).value) " [ngClass]="{ 'is-invalid': submitted && p.DebitAgent.errors }">
+                <option value="">Select Agent...</option>
+                <option *ngFor="let agent of fromagents" [value]="agent.agentCode">{{agent.agentCode}}</option>
+            </select>
+        </div>  
+        <div class="form-group col-4">            
+            <label>Account</label>
+            <select formControlName="DebitAccount" class="form-control" (change)="onChangeFromAccount($any ($event.target).value)"[ngClass]="{ 'is-invalid': submitted && p.DebitAccount.errors }">
+                <option value="">Select Account...</option>
+                <option *ngFor="let account of fromaccounts" [value]="account.accountCode">{{account.accountCode}}</option>
+            </select>
+        </div>
+        <div class="form-group col-3">            
+            <label>Currencey</label>
+            <input type="text" formControlName="DebitCurrencey" class="form-control" (change)="onSelectedDebitCurrencey($any ($event.target).value)"[ngClass]="{ 'is-invalid': submitted && p.DebitCurrencey.errors }">
+        </div>
+    </div>
+    <div class="form form-row">
+        <div class="form-group col-4">
+            <label>Amount</label>
+            <input type="number" min="0" onkeyup="if(this.value<0)this.value=1" formControlName="DebitAmount"  class="form-control" [ngClass]="{ 'is-invalid': submitted && p.DebitAmount.errors }" (change)="onChangeDebitAmount($any ($event.target).valueAsNumber) " >
+            <div *ngIf="submitted && p.DebitAmount.errors" class="invalid-feedback">
+                <div *ngIf="p.DebitAmount.errors.required">Debit Amount required</div>
+            </div>
+        </div>
+        <div class="form-group col-3">
+            <label>Commition</label>
+            <input type="number" min="0" onkeyup="if(this.value<0)this.value=1" formControlName="DebitCommision"  class="form-control" [ngClass]="{ 'is-invalid': submitted && p.DebitCommision.errors }" (change)="onChangeDebitCommision($any ($event.target).valueAsNumber)">
+            <div *ngIf="submitted && p.DebitCommision.errors" class="invalid-feedback">
+                <div *ngIf="p.DebitCommision.errors.required">Commision is required</div>
+            </div>
+        </div>
+        <div class="form-group col-4">
+            <label>Total</label>
+            <input type="number" min="0" onkeyup="if(this.value<0)this.value=1" formControlName="DebitTotal" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.DebitTotal.errors }" />
+            <div *ngIf="submitted && p.DebitTotal.errors" class="invalid-feedback">
+                <div *ngIf="p.DebitTotal.errors.required">Total is required</div>
+            </div>
+        </div>
+    </div>
+    <hr style="width:100%;text-align:left;margin-left:0">
+    <h2>Beneficiary Details</h2>
+    <div class="form-row">
+        <div class="form-group col-3">
+            <label>MobileNo</label>
+            <input type="number" formControlName="BeneficiaryMobileNo" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryMobileNo.errors }"(change)="onChangeBeneficiaryMobileNo($any ($event.target).value)">
+            <div *ngIf="submitted && p.BeneficiaryMobileNo.errors" class="invalid-feedback">
+                <div *ngIf="p.BeneficiaryMobileNo.errors.required">MobileNo is required</div>
+                <div *ngIf="p.BeneficiaryMobileNo.errors?.['pattern']">
+                    Mobile Number must be 10 numbers long.
+                  </div>
+            </div>
+        </div>
+        <div class="form-group col-8">
+            <label>FullName</label>
+            <input type="text" formControlName="BeneficiaryFullName" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryFullName.errors }" />
+            <div *ngIf="submitted && p.BeneficiaryFullName.errors" class="invalid-feedback">
+                <div *ngIf="p.BeneficiaryFullName.errors.required">Full Name is required</div>
+                <div *ngIf="p.BeneficiaryFullName.errors.minlength"> Full Name should must be a minimum of 10 characters long</div>
+            </div>
+        </div>
+        <div class="form-group col-3">
+            <label>WhatsNo</label>
+            <input type="number" formControlName="BeneficiaryWhatsNo" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryWhatsNo.errors }" />
+            <div *ngIf="submitted && p.BeneficiaryWhatsNo.errors" class="invalid-feedback">
+                <div *ngIf="p.BeneficiaryWhatsNo.errors.required">WhatsNo is required</div>
+                <div *ngIf="p.SenderWhatsNo.errors?.['pattern']">WhatsNo must be 10 numbers long.</div>
+            </div>
+        </div>
+        <div class="form-group col-2">
+            <label>Method</label>
+            <select formControlName="BeneficiaryMethod" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryMethod.errors }" (change)="onChangeBeneficiaryMethod($any ($event.target).value)">
+                <option value="Cash">Cash</option>
+                <option value="Bank">Bank</option>
+            </select>
+        </div>
+        <div class="form-group col-3">
+            <label>AccountName</label>
+            <input type="text" formControlName="BeneficiaryAccountName" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryAccountName.errors }" />
+            <div *ngIf="submitted && p.BeneficiaryAccountName.errors" class="invalid-feedback">
+                <div *ngIf="p.BeneficiaryAccountName.errors.required">Account Name is required</div>
+            </div>
+        </div>
+        <div class="form-group col-3">
+            <label>AccountNumber</label>
+            <input type="text" formControlName="BeneficiaryAccountNumber" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.BeneficiaryAccountNumber.errors }" />
+            <div *ngIf="submitted && p.BeneficiaryAccountNumber.errors" class="invalid-feedback">
+                <div *ngIf="p.BeneficiaryAccountNumber.errors.required">Account Number is required</div>
+            </div>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group col-4">            
+            <label>Agent</label>
+            <select formControlName="CreditAgent" class="form-control" (change)="onChangeToAgent($any ($event.target).value)" [ngClass]="{ 'is-invalid': submitted && p.CreditAgent.errors }">
+                <option value="">Select Agent...</option>
+                <option *ngFor="let agent of toagents" [value]="agent.agentCode">{{agent.agentCode}}</option>
+            </select>
+        </div>  
+        <div class="form-group col-4">            
+            <label>Account</label>
+            <select formControlName="CreditAccount" class="form-control" (change)="onChangeToAccount($any ($event.target).value)"[ngClass]="{ 'is-invalid': submitted && p.CreditAccount.errors }">
+                <option value="">Select Account...</option>
+                <option *ngFor="let account of toaccounts" [value]="account.accountCode">{{account.accountCode}}</option>
+            </select>
+        </div>
+        <div class="form-group col-3">            
+            <label>Currencey</label>
+            <input type="text" formControlName="CreditCurrencey" class="form-control" (change)="onSelectedDebitCurrencey($any ($event.target).value)"[ngClass]="{ 'is-invalid': submitted && p.DebitCurrencey.errors }">
+        </div>
+    </div>
+    <div class="form form-row">        
+        <div class="form-group col-2">
+            <label>Rate</label>
+            <input type="number" formControlName="Rate" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.Rate.errors } " (change)="onChangeRate($any ($event.target).valueAsNumber) " >
+            <div *ngIf="submitted && p.Rate.errors" class="invalid-feedback">
+                <div *ngIf="p.Rate.errors.required">Rate is required</div>
+            </div>
+        </div>
+
+        <div class="form-group col-9">
+            <label>Amount</label>
+            <input type="number" min="0" onkeyup="if(this.value<0)this.value=1" formControlName="CreditAmount" class="form-control" [ngClass]="{ 'is-invalid': submitted && p.CreditAmount.errors }" />
+            <div *ngIf="submitted && p.CreditAmount.errors" class="invalid-feedback">
+                <div *ngIf="p.CreditAmount.errors.required">Credit Amount is required</div>
+            </div>
+        </div>
+    </div>
+    <hr style="width:100%;text-align:left;margin-left:0">
+    <hr style="width:100%;text-align:left;margin-left:0">
+    <div class="form-group">
+        <button [disabled]="loading" class="btn btn-primary">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+            Send
+        </button>
+        <a routerLink="/users" class="btn btn-link">Cancel</a>
+    </div>
+</form>
+
